@@ -951,6 +951,135 @@
   }
 
 
+  /* ─── PITCH DECK ─── */
+  .deck {
+    padding: 8rem 0;
+    background: var(--navy2);
+    border-top: 1px solid rgba(139,160,180,0.08);
+  }
+
+  .deck-viewer { margin-top: 3.5rem; }
+
+  .deck-stage {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .deck-frame {
+    position: relative;
+    flex: 1;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--navy);
+    border: 1px solid rgba(0,194,184,0.15);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  .deck-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+    background: var(--navy);
+  }
+
+  .deck-frame img.switching { opacity: 0; }
+
+  .deck-nav-btn {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,194,184,0.3);
+    background: rgba(0,194,184,0.08);
+    color: var(--teal);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.15s, border-color 0.2s;
+  }
+
+  .deck-nav-btn:hover { background: rgba(0,194,184,0.18); border-color: rgba(0,194,184,0.5); transform: scale(1.05); }
+  .deck-nav-btn:active { transform: scale(0.95); }
+  .deck-nav-btn:disabled { opacity: 0.3; cursor: default; transform: none; }
+
+  .deck-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .deck-counter {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+  }
+
+  .deck-counter #deckCurrent { color: var(--teal); font-weight: 700; }
+
+  .deck-download {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border: 1px solid rgba(0,194,184,0.3);
+    padding: 0.6rem 1.1rem;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .deck-download:hover { background: rgba(0,194,184,0.1); border-color: rgba(0,194,184,0.5); }
+
+  .deck-thumbs {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,194,184,0.3) transparent;
+  }
+
+  .deck-thumbs::-webkit-scrollbar { height: 6px; }
+  .deck-thumbs::-webkit-scrollbar-thumb { background: rgba(0,194,184,0.25); border-radius: 3px; }
+
+  .deck-thumb {
+    flex-shrink: 0;
+    width: 96px;
+    aspect-ratio: 16 / 9;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 2px solid rgba(139,160,180,0.15);
+    background: var(--navy);
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.55;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+
+  .deck-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .deck-thumb:hover { opacity: 0.85; }
+
+  .deck-thumb.active {
+    opacity: 1;
+    border-color: var(--teal);
+  }
+
   /* --- COMPETITION MATRIX --- */
   .comp { padding: 8rem 0; background: var(--navy); border-top: 1px solid rgba(139,160,180,0.08); }
   .comp-table-wrap { overflow-x: auto; margin-top: 3rem; border-radius: 10px; border: 1px solid rgba(0,194,184,0.15); }
@@ -1014,7 +1143,14 @@
     .stat-label { font-size: 0.65rem; }
 
     .container { padding: 0 1rem; }
-    .how, .market, .why, .team, .cta-section, .comp { padding: 4rem 0; }
+    .how, .market, .why, .team, .cta-section, .comp, .deck { padding: 4rem 0; }
+    .deck-viewer { margin-top: 2.5rem; }
+    .deck-stage { gap: 0.6rem; }
+    .deck-nav-btn { width: 38px; height: 38px; font-size: 1rem; }
+    .deck-frame { border-radius: 8px; }
+    .deck-thumb { width: 76px; }
+    .deck-meta { margin-top: 1.1rem; }
+    .deck-download { padding: 0.55rem 0.9rem; font-size: 0.72rem; }
     .how-grid, .market-inner { grid-template-columns: 1fr; gap: 2.5rem; }
     .how-grid { margin-top: 2.5rem; }
     .how-visual { height: 260px; order: -1; }
@@ -1065,7 +1201,9 @@
     .hero-h1 { font-size: clamp(1.75rem, 9vw, 2.5rem); }
     .hero-stats { grid-template-columns: 1fr; gap: 1rem; }
     .container { padding: 0 0.75rem; }
-    .how, .market, .why, .team, .cta-section, .comp { padding: 3rem 0; }
+    .how, .market, .why, .team, .cta-section, .comp, .deck { padding: 3rem 0; }
+    .deck-thumb { width: 62px; }
+    .deck-nav-btn { width: 34px; height: 34px; font-size: 0.9rem; }
     .how-visual { height: 220px; }
     .market-cards { grid-template-columns: 1fr; }
     .mcard.accent { grid-column: span 1; }
@@ -1097,7 +1235,12 @@
     .stat-label { font-size: 0.6rem; }
 
     .container { padding: 0 0.875rem; }
-    .how, .market, .why, .team, .cta-section, .comp { padding: 2.75rem 0; }
+    .how, .market, .why, .team, .cta-section, .comp, .deck { padding: 2.75rem 0; }
+    .deck-viewer { margin-top: 2rem; }
+    .deck-frame { border-radius: 6px; }
+    .deck-nav-btn { width: 32px; height: 32px; font-size: 0.85rem; }
+    .deck-thumb { width: 56px; }
+    .deck-thumbs { gap: 0.4rem; margin-top: 1.25rem; }
     .how-visual { height: 200px; }
     .how-steps { gap: 2rem; }
     .step { gap: 1rem; }
@@ -1163,6 +1306,7 @@
   <ul class="nav-links">
     <li><a href="#technology">Technology</a></li>
     <li><a href="#market">Market</a></li>
+    <li><a href="#deck">Pitch Deck</a></li>
     <li><a href="#competition">Why Novora</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -1416,6 +1560,32 @@
   </div>
 </section>
 
+<!-- PITCH DECK -->
+<section class="deck" id="deck">
+  <div class="container">
+    <div class="section-tag">Pitch Deck</div>
+    <h2 class="section-h2 fade-in">See the full story.</h2>
+    <p class="section-lead fade-in">Browse our investor deck slide-by-slide, or grab the full PDF to share with your team.</p>
+
+    <div class="deck-viewer">
+      <div class="deck-stage">
+        <button class="deck-nav-btn deck-prev" type="button" aria-label="Previous slide">&#8592;</button>
+        <div class="deck-frame">
+          <img id="deckImg" src="deck/slide-1.jpg" alt="Novora pitch deck — slide 1 of 9">
+        </div>
+        <button class="deck-nav-btn deck-next" type="button" aria-label="Next slide">&#8594;</button>
+      </div>
+
+      <div class="deck-meta">
+        <span class="deck-counter"><span id="deckCurrent">1</span> / <span id="deckTotal">9</span></span>
+        <a href="deck/Novora-Pitch-Deck.pdf" class="deck-download" download>Download Full Deck (PDF) &#8595;</a>
+      </div>
+
+      <div class="deck-thumbs" id="deckThumbs"></div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="cta-section" id="contact">
   <div class="container">
@@ -1487,3 +1657,83 @@
         navLinks.forEach(a => {
           a.style.color = a.getAttribute('href') === '#' + entry.target.id
             ? 'var(--teal)' : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => sectionObserver.observe(s));
+
+  // ── pitch deck viewer ──────────────────────────────────────────────
+  (function () {
+    const total = 9;
+    let current = 1;
+
+    const img = document.getElementById('deckImg');
+    const currentLabel = document.getElementById('deckCurrent');
+    const thumbsWrap = document.getElementById('deckThumbs');
+    const prevBtn = document.querySelector('.deck-prev');
+    const nextBtn = document.querySelector('.deck-next');
+
+    if (!img || !thumbsWrap) return;
+
+    for (let i = 1; i <= total; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'deck-thumb' + (i === 1 ? ' active' : '');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Go to slide ' + i);
+      btn.dataset.slide = i;
+      const timg = document.createElement('img');
+      timg.src = `deck/thumb-${i}.jpg`;
+      timg.alt = '';
+      timg.loading = 'lazy';
+      btn.appendChild(timg);
+      btn.addEventListener('click', () => goTo(i));
+      thumbsWrap.appendChild(btn);
+    }
+
+    function goTo(n) {
+      current = Math.max(1, Math.min(total, n));
+      img.classList.add('switching');
+      setTimeout(() => {
+        img.src = `deck/slide-${current}.jpg`;
+        img.alt = `Novora pitch deck — slide ${current} of ${total}`;
+        img.classList.remove('switching');
+      }, 120);
+      currentLabel.textContent = current;
+      thumbsWrap.querySelectorAll('.deck-thumb').forEach(t => {
+        t.classList.toggle('active', Number(t.dataset.slide) === current);
+      });
+      prevBtn.disabled = current === 1;
+      nextBtn.disabled = current === total;
+      const activeThumb = thumbsWrap.querySelector('.deck-thumb.active');
+      if (activeThumb) activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+    prevBtn.disabled = true;
+
+    document.addEventListener('keydown', e => {
+      const deckSection = document.getElementById('deck');
+      const rect = deckSection.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!inView) return;
+      if (e.key === 'ArrowLeft') goTo(current - 1);
+      if (e.key === 'ArrowRight') goTo(current + 1);
+    });
+
+    // basic touch swipe support
+    let touchStartX = null;
+    const frame = document.querySelector('.deck-frame');
+    frame.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    frame.addEventListener('touchend', e => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) goTo(dx < 0 ? current + 1 : current - 1);
+      touchStartX = null;
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
