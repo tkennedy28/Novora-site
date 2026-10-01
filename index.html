@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Novora — Highway Wind Energy</title>
+<title>Novora Energy — Turning Highway Traffic Into Clean Electricity</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --navy:   #0B1F3A;
-    --navy2:  #112848;
-    --teal:   #00C2B8;
-    --teal2:  #00E8DC;
-    --slate:  #8BA0B4;
-    --white:  #F4F7FA;
-    --offwhite: #E8EDF3;
-    --mid:    #1D3552;
+    --navy:   #0A1F15;
+    --navy2:  #102B1D;
+    --teal:   #00C853;
+    --teal2:  #3DDB7D;
+    --slate:  #93AC9E;
+    --white:  #F2F7F4;
+    --offwhite: #E4EFE8;
+    --mid:    #15321F;
+    --forest: #0B4A2C;
     --accent: #F0A500;
     --mono: 'Space Mono', monospace;
     --sans: 'DM Sans', sans-serif;
@@ -53,41 +54,30 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem 3rem;
+    padding: 1.1rem 3rem;
     padding-left: max(3rem, env(safe-area-inset-left));
     padding-right: max(3rem, env(safe-area-inset-right));
     backdrop-filter: blur(12px);
-    background: rgba(11,31,58,0.85);
-    border-bottom: 1px solid rgba(0,194,184,0.12);
+    background: rgba(10,31,21,0.85);
+    border-bottom: 1px solid rgba(0,200,83,0.12);
   }
 
-  .nav-logo {
-    font-family: var(--mono);
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    color: var(--white);
-    text-decoration: none;
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+
+  .logo-chip {
+    background: #fff;
+    border-radius: 7px;
+    padding: 7px 11px;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
   }
 
-  .nav-logo .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--teal);
-    animation: pulse 2.5s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
-  }
+  .logo-chip img { height: 28px; display: block; }
 
   .nav-links {
     display: flex;
-    gap: 2.5rem;
+    gap: 2.1rem;
     list-style: none;
   }
 
@@ -125,7 +115,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 8rem 3rem 5rem;
+    padding: 9rem 3rem 5rem;
     position: relative;
     overflow: hidden;
   }
@@ -144,7 +134,7 @@
     position: absolute;
     top: 0; bottom: 0;
     width: 1px;
-    background: linear-gradient(to bottom, transparent, rgba(0,194,184,0.25) 40%, rgba(0,194,184,0.08) 80%, transparent);
+    background: linear-gradient(to bottom, transparent, rgba(0,200,83,0.25) 40%, rgba(0,200,83,0.08) 80%, transparent);
   }
 
   .highway-lines::before { left: 30%; }
@@ -157,8 +147,8 @@
     left: 50%;
     background: repeating-linear-gradient(
       to bottom,
-      rgba(0,194,184,0.35) 0,
-      rgba(0,194,184,0.35) 60px,
+      rgba(0,200,83,0.35) 0,
+      rgba(0,200,83,0.35) 60px,
       transparent 60px,
       transparent 120px
     );
@@ -180,7 +170,7 @@
   .particle {
     position: absolute;
     height: 1px;
-    background: linear-gradient(to right, transparent, rgba(0,194,184,0.4), transparent);
+    background: linear-gradient(to right, transparent, rgba(0,200,83,0.4), transparent);
     animation: speedBlur linear infinite;
   }
 
@@ -194,8 +184,15 @@
   .hero-content {
     position: relative;
     z-index: 2;
-    max-width: 820px;
+    max-width: 1180px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    flex-wrap: wrap;
   }
+
+  .hero-text { flex: 1 1 480px; max-width: 620px; }
 
   .hero-tag {
     display: inline-flex;
@@ -206,7 +203,7 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--teal);
-    border: 1px solid rgba(0,194,184,0.3);
+    border: 1px solid rgba(0,200,83,0.3);
     padding: 0.35rem 0.8rem;
     border-radius: 2px;
     margin-bottom: 2rem;
@@ -223,9 +220,9 @@
 
   .hero-h1 {
     font-family: var(--sans);
-    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-size: clamp(2.6rem, 5.2vw, 4.6rem);
     font-weight: 700;
-    line-height: 1.02;
+    line-height: 1.04;
     letter-spacing: -0.03em;
     margin-bottom: 1.5rem;
     opacity: 0;
@@ -242,7 +239,7 @@
   }
 
   .hero-sub {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 300;
     color: var(--slate);
     max-width: 560px;
@@ -273,13 +270,13 @@
     border-radius: 3px;
     text-decoration: none;
     transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-    box-shadow: 0 0 0 0 rgba(0,194,184,0.4);
+    box-shadow: 0 0 0 0 rgba(0,200,83,0.4);
   }
 
   .btn-primary:hover {
     background: var(--teal2);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0,194,184,0.25);
+    box-shadow: 0 8px 24px rgba(0,200,83,0.25);
   }
 
   .btn-ghost {
@@ -298,6 +295,40 @@
   .btn-ghost span { transition: transform 0.2s; }
   .btn-ghost:hover span { transform: translateX(4px); }
 
+  /* hero turbine visual */
+  .hero-visual {
+    position: relative;
+    flex: 1 1 300px;
+    max-width: 380px;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .hero-visual-glow {
+    position: absolute;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,200,83,0.25) 0%, transparent 70%);
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  .turbine-photo {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    filter: drop-shadow(0 25px 45px rgba(0,0,0,0.5));
+    animation: floatY 6s ease-in-out infinite;
+    z-index: 1;
+  }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-14px); }
+  }
+
   /* hero stat bar */
   .hero-stats {
     position: absolute;
@@ -308,7 +339,7 @@
     gap: 3rem;
     z-index: 2;
     padding-top: 2rem;
-    border-top: 1px solid rgba(139,160,180,0.2);
+    border-top: 1px solid rgba(147,172,158,0.2);
     opacity: 0;
     animation: fadeUp 0.8s ease forwards 1s;
   }
@@ -339,6 +370,11 @@
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(24px); }
     to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50%       { opacity: 1;   transform: scale(1.3); }
   }
 
   /* ─── SECTION WRAPPER ─── */
@@ -378,10 +414,148 @@
     line-height: 1.75;
   }
 
+  /* ─── PROBLEM ─── */
+  .problem {
+    padding: 7rem 0;
+    background: linear-gradient(to bottom, var(--navy), var(--navy2));
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-top: 3.5rem;
+  }
+
+  /* ─── SHARED STAT CARD (problem + market) ─── */
+  .mcard {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(147,172,158,0.14);
+    border-radius: 8px;
+    padding: 1.5rem;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, background 0.3s;
+  }
+
+  .mcard.visible { opacity: 1; transform: translateY(0); }
+
+  .mcard:hover {
+    border-color: rgba(0,200,83,0.3);
+    background: rgba(0,200,83,0.04);
+  }
+
+  .mcard-val {
+    font-family: var(--mono);
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+
+  .mcard-val em {
+    font-style: normal;
+    color: var(--teal);
+  }
+
+  .mcard-label {
+    font-size: 0.78rem;
+    color: var(--slate);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+
+  .mcard.accent {
+    background: linear-gradient(135deg, rgba(0,200,83,0.1), rgba(0,200,83,0.02));
+    border-color: rgba(0,200,83,0.25);
+  }
+
+  /* ─── SOLUTION ─── */
+  .solution {
+    padding: 7rem 0;
+    background: var(--navy2);
+  }
+
+  .solution-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+
+  .check-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .check-icon {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: rgba(0,200,83,0.12);
+    border: 1px solid rgba(0,200,83,0.35);
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+
+  .check-item p { font-size: 0.95rem; color: var(--slate); line-height: 1.7; }
+  .check-item p strong { color: var(--white); font-weight: 500; }
+
+  .hardware-card {
+    background: rgba(0,200,83,0.05);
+    border: 1px solid rgba(0,200,83,0.2);
+    border-radius: 10px;
+    padding: 1.75rem;
+  }
+
+  .hardware-card h3 {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  .hardware-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .hardware-card li {
+    font-size: 0.88rem;
+    color: var(--white);
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .hardware-card li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+  }
+
   /* ─── HOW IT WORKS ─── */
   .how {
-    padding: 8rem 0;
-    background: linear-gradient(to bottom, var(--navy), var(--navy2));
+    padding: 7rem 0;
+    background: linear-gradient(to bottom, var(--navy2), var(--navy));
   }
 
   .how-grid {
@@ -397,7 +571,6 @@
     height: 380px;
   }
 
-  /* animated turbine SVG visual */
   .turbine-wrap {
     position: absolute;
     inset: 0;
@@ -410,8 +583,8 @@
     position: absolute;
     bottom: 0; left: 0; right: 0;
     height: 100px;
-    background: linear-gradient(to top, rgba(0,194,184,0.04), transparent);
-    border-top: 2px solid rgba(0,194,184,0.15);
+    background: linear-gradient(to top, rgba(0,200,83,0.04), transparent);
+    border-top: 2px solid rgba(0,200,83,0.15);
     overflow: hidden;
   }
 
@@ -422,7 +595,7 @@
     height: 2px;
     background: repeating-linear-gradient(
       to right,
-      rgba(0,194,184,0.4) 0, rgba(0,194,184,0.4) 40px,
+      rgba(0,200,83,0.4) 0, rgba(0,200,83,0.4) 40px,
       transparent 40px, transparent 80px
     );
     animation: dashes 1.5s linear infinite;
@@ -433,15 +606,14 @@
     to   { transform: translateX(80px); }
   }
 
-  /* vehicle silhouette */
   .vehicle {
     position: absolute;
     bottom: 28px;
     width: 80px;
     height: 28px;
-    background: rgba(0,194,184,0.12);
+    background: rgba(0,200,83,0.12);
     border-radius: 6px 8px 2px 2px;
-    border: 1px solid rgba(0,194,184,0.25);
+    border: 1px solid rgba(0,200,83,0.25);
     animation: vehiclePass 4s linear infinite;
   }
 
@@ -453,7 +625,7 @@
     transform: translateY(-50%);
     width: 60px;
     height: 1px;
-    background: linear-gradient(to right, rgba(0,194,184,0.5), transparent);
+    background: linear-gradient(to right, rgba(0,200,83,0.5), transparent);
   }
 
   @keyframes vehiclePass {
@@ -468,63 +640,32 @@
     width: 100px;
   }
 
-  /* central turbine */
   .turbine-center {
     position: relative;
     z-index: 2;
   }
 
-  .turbine-pole {
-    width: 4px;
-    height: 140px;
-    background: linear-gradient(to top, rgba(139,160,180,0.5), rgba(0,194,184,0.6));
+  .how-turbine-photo {
+    display: block;
+    height: 190px;
+    width: auto;
     margin: 0 auto;
-    border-radius: 2px;
-  }
-
-  .turbine-blades {
-    width: 90px;
-    height: 90px;
-    margin: -45px auto 0;
     position: relative;
-    animation: spin 4s linear infinite;
+    z-index: 1;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.4));
+    animation: floatY 6s ease-in-out infinite;
   }
-
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-
-  .blade {
-    position: absolute;
-    width: 8px;
-    border-radius: 4px;
-    background: linear-gradient(to top, var(--teal), rgba(0,194,184,0.4));
-    left: 50%;
-    transform-origin: bottom center;
-    margin-left: -4px;
-  }
-
-  .blade:nth-child(1) { height: 45px; top: 0; transform: rotate(0deg); }
-  .blade:nth-child(2) { height: 45px; top: 0; transform: rotate(120deg); }
-  .blade:nth-child(3) { height: 45px; top: 0; transform: rotate(240deg); }
 
   .turbine-glow {
     position: absolute;
     width: 120px; height: 120px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,194,184,0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(0,200,83,0.15) 0%, transparent 70%);
     top: -15px; left: 50%;
     transform: translateX(-50%);
     animation: glowPulse 3s ease-in-out infinite;
   }
 
-  @keyframes glowPulse {
-    0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
-    50%       { opacity: 1;   transform: translateX(-50%) scale(1.3); }
-  }
-
-  /* energy flow lines */
   .energy-lines {
     position: absolute;
     top: 30px;
@@ -539,7 +680,7 @@
 
   .eline {
     height: 1px;
-    background: linear-gradient(to right, transparent, rgba(0,194,184,0.6), transparent);
+    background: linear-gradient(to right, transparent, rgba(0,200,83,0.6), transparent);
     animation: eline 2s ease-in-out infinite;
     border-radius: 1px;
   }
@@ -553,7 +694,6 @@
     50% { opacity: 0.9; }
   }
 
-  /* how steps */
   .how-steps {
     display: flex;
     flex-direction: column;
@@ -569,10 +709,7 @@
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
 
-  .step.visible {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  .step.visible { opacity: 1; transform: translateX(0); }
 
   .step-num {
     font-family: var(--mono);
@@ -580,8 +717,8 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     color: var(--teal);
-    background: rgba(0,194,184,0.1);
-    border: 1px solid rgba(0,194,184,0.25);
+    background: rgba(0,200,83,0.1);
+    border: 1px solid rgba(0,200,83,0.25);
     width: 36px; height: 36px;
     border-radius: 50%;
     display: flex;
@@ -606,7 +743,7 @@
 
   /* ─── MARKET ─── */
   .market {
-    padding: 8rem 0;
+    padding: 7rem 0;
     background: var(--navy2);
   }
 
@@ -625,58 +762,7 @@
     margin-top: 4rem;
   }
 
-  .mcard {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(139,160,180,0.12);
-    border-radius: 8px;
-    padding: 1.5rem;
-    transition: border-color 0.3s, background 0.3s;
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, background 0.3s;
-  }
-
-  .mcard.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .mcard:hover {
-    border-color: rgba(0,194,184,0.3);
-    background: rgba(0,194,184,0.04);
-  }
-
-  .mcard-val {
-    font-family: var(--mono);
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--white);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-
-  .mcard-val em {
-    font-style: normal;
-    color: var(--teal);
-  }
-
-  .mcard-label {
-    font-size: 0.78rem;
-    color: var(--slate);
-    line-height: 1.5;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .mcard.accent {
-    grid-column: span 2;
-    background: linear-gradient(135deg, rgba(0,194,184,0.08), rgba(0,194,184,0.02));
-    border-color: rgba(0,194,184,0.2);
-  }
-
-  .market-copy {
-    padding-top: 0.5rem;
-  }
+  .market-copy { padding-top: 0.5rem; }
 
   .market-copy p {
     font-size: 1rem;
@@ -685,14 +771,9 @@
     margin-bottom: 1.5rem;
   }
 
-  .market-copy p strong {
-    color: var(--white);
-    font-weight: 500;
-  }
+  .market-copy p strong { color: var(--white); font-weight: 500; }
 
-  .revenue-model {
-    margin-top: 2rem;
-  }
+  .revenue-model { margin-top: 2rem; }
 
   .revenue-model h3 {
     font-size: 0.75rem;
@@ -709,7 +790,7 @@
     justify-content: space-between;
     align-items: baseline;
     padding: 0.7rem 0;
-    border-bottom: 1px solid rgba(139,160,180,0.1);
+    border-bottom: 1px solid rgba(147,172,158,0.1);
     font-size: 0.9rem;
   }
 
@@ -720,70 +801,161 @@
     font-family: var(--mono);
     font-size: 0.7rem;
     color: var(--teal);
-    background: rgba(0,194,184,0.1);
+    background: rgba(0,200,83,0.1);
     padding: 0.2rem 0.5rem;
     border-radius: 2px;
     letter-spacing: 0.05em;
   }
 
-  /* ─── WHY NOW ─── */
-  .why {
-    padding: 8rem 0;
-    background: linear-gradient(to bottom, var(--navy2), var(--navy));
-    border-top: 1px solid rgba(139,160,180,0.08);
+  /* ─── WHY NOVORA ─── */
+  .why-novora {
+    padding: 7rem 0;
+    background: var(--navy);
+    border-top: 1px solid rgba(147,172,158,0.08);
   }
 
-  .why-grid {
+  .diff-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 4rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin-top: 3.5rem;
   }
 
-  .why-card {
-    padding: 2rem;
+  .diff-card {
+    padding: 1.5rem;
     border-radius: 8px;
-    border: 1px solid rgba(139,160,180,0.1);
+    border: 1px solid rgba(147,172,158,0.12);
     background: rgba(255,255,255,0.02);
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition: border-color 0.3s, background 0.3s;
   }
 
-  .why-card.visible {
-    opacity: 1;
-    transform: translateY(0);
+  .diff-card:hover {
+    border-color: rgba(0,200,83,0.3);
+    background: rgba(0,200,83,0.04);
   }
 
-  .why-card:hover {
-    background: rgba(255,255,255,0.04);
-    border-color: rgba(0,194,184,0.2);
-  }
-
-  .why-icon {
-    font-size: 1.5rem;
+  .diff-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(0,200,83,0.1);
+    border: 1px solid rgba(0,200,83,0.3);
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
     margin-bottom: 1rem;
-    display: block;
   }
 
-  .why-card h3 {
-    font-size: 1rem;
+  .diff-card h3 {
+    font-size: 0.95rem;
     font-weight: 600;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
     letter-spacing: -0.01em;
   }
 
-  .why-card p {
-    font-size: 0.875rem;
-    color: var(--slate);
-    line-height: 1.65;
+  .diff-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.6; }
+
+  /* ─── INSTALLATION / DEPLOYMENT ─── */
+  .install {
+    padding: 7rem 0;
+    background: linear-gradient(to bottom, var(--navy2), var(--navy));
+    border-top: 1px solid rgba(147,172,158,0.08);
   }
+
+  .install-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .install-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.25rem 1.25rem 1.5rem;
+    border: 1px solid rgba(0,200,83,0.25);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  }
+
+  .install-card a { display: block; cursor: zoom-in; }
+
+  .install-card img {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+  }
+
+  .install-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(11,74,44,0.12);
+  }
+
+  .install-caption p {
+    font-size: 0.85rem;
+    color: #2a3d33;
+    line-height: 1.55;
+    max-width: 640px;
+  }
+
+  .install-caption .view-full {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--forest);
+    white-space: nowrap;
+  }
+
+  .install-note {
+    margin-top: 2rem;
+    font-size: 0.72rem;
+    color: var(--slate);
+    opacity: 0.6;
+    font-family: var(--mono);
+  }
+
+  /* ─── TRACTION ─── */
+  .traction {
+    padding: 4.5rem 0;
+    background: var(--forest);
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--forest);
+    background: #fff;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .traction .section-tag { color: rgba(255,255,255,0.75); }
+  .traction .section-h2 { color: #fff; }
 
   /* ─── TEAM ─── */
   .team {
-    padding: 8rem 0;
+    padding: 7rem 0;
     background: var(--navy);
-    border-top: 1px solid rgba(139,160,180,0.08);
+    border-top: 1px solid rgba(147,172,158,0.08);
   }
 
   .team-grid {
@@ -796,23 +968,20 @@
   .team-card {
     padding: 2rem;
     border-radius: 8px;
-    border: 1px solid rgba(139,160,180,0.1);
+    border: 1px solid rgba(147,172,158,0.1);
     background: rgba(255,255,255,0.02);
     opacity: 1;
     transform: translateY(0);
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
 
-  .team-card.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .team-card.visible { opacity: 1; transform: translateY(0); }
 
   .team-avatar {
     width: 52px; height: 52px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(0,194,184,0.3), rgba(0,194,184,0.05));
-    border: 1px solid rgba(0,194,184,0.3);
+    background: linear-gradient(135deg, rgba(0,200,83,0.3), rgba(0,200,83,0.05));
+    border: 1px solid rgba(0,200,83,0.3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -844,118 +1013,11 @@
     line-height: 1.65;
   }
 
-  /* ─── CTA SECTION ─── */
-  .cta-section {
-    padding: 8rem 0;
-    background: linear-gradient(135deg, rgba(0,194,184,0.08) 0%, transparent 60%);
-    border-top: 1px solid rgba(0,194,184,0.12);
-    text-align: center;
-  }
-
-  .cta-section .section-h2 {
-    max-width: 600px;
-    margin: 0.5rem auto 1.5rem;
-  }
-
-  .section-h2-nowrap {
-    white-space: nowrap;
-  }
-
-  .cta-section .section-lead {
-    max-width: 480px;
-    margin: 0 auto 3rem;
-  }
-
-  .cta-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .contact-info {
-    margin-top: 3rem;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--slate);
-    letter-spacing: 0.05em;
-  }
-
-  .contact-info a {
-    color: var(--teal);
-    text-decoration: none;
-  }
-
-  .contact-info a:hover { text-decoration: underline; }
-
-  /* ─── FOOTER ─── */
-  footer {
-    padding: 2rem 3rem;
-    padding-bottom: max(2rem, env(safe-area-inset-bottom));
-    border-top: 1px solid rgba(139,160,180,0.08);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--navy);
-  }
-
-  .footer-logo {
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--slate);
-    letter-spacing: 0.12em;
-  }
-
-  .footer-copy {
-    font-size: 0.78rem;
-    color: rgba(139,160,180,0.5);
-  }
-
-  .footer-tag {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: rgba(0,194,184,0.5);
-    letter-spacing: 0.08em;
-  }
-
-  /* ─── STATUS BAR ─── */
-  .status-bar {
-    background: rgba(0,194,184,0.06);
-    border-bottom: 1px solid rgba(0,194,184,0.15);
-    padding: 0.6rem 3rem;
-    padding-left: max(3rem, env(safe-area-inset-left));
-    padding-right: max(3rem, env(safe-area-inset-right));
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    color: var(--teal);
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-  }
-
-  .status-bar span { color: rgba(139,160,180,0.6); }
-
-  /* ─── SCROLL ANIMATIONS ─── */
-  .fade-in {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-
   /* ─── PITCH DECK ─── */
   .deck {
-    padding: 8rem 0;
+    padding: 7rem 0;
     background: var(--navy2);
-    border-top: 1px solid rgba(139,160,180,0.08);
+    border-top: 1px solid rgba(147,172,158,0.08);
   }
 
   .deck-viewer { margin-top: 3.5rem; }
@@ -973,7 +1035,7 @@
     border-radius: 10px;
     overflow: hidden;
     background: var(--navy);
-    border: 1px solid rgba(0,194,184,0.15);
+    border: 1px solid rgba(0,200,83,0.15);
     box-shadow: 0 20px 60px rgba(0,0,0,0.35);
   }
 
@@ -994,8 +1056,8 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 1px solid rgba(0,194,184,0.3);
-    background: rgba(0,194,184,0.08);
+    border: 1px solid rgba(0,200,83,0.3);
+    background: rgba(0,200,83,0.08);
     color: var(--teal);
     font-size: 1.2rem;
     line-height: 1;
@@ -1006,7 +1068,7 @@
     transition: background 0.2s, transform 0.15s, border-color 0.2s;
   }
 
-  .deck-nav-btn:hover { background: rgba(0,194,184,0.18); border-color: rgba(0,194,184,0.5); transform: scale(1.05); }
+  .deck-nav-btn:hover { background: rgba(0,200,83,0.18); border-color: rgba(0,200,83,0.5); transform: scale(1.05); }
   .deck-nav-btn:active { transform: scale(0.95); }
   .deck-nav-btn:disabled { opacity: 0.3; cursor: default; transform: none; }
 
@@ -1035,14 +1097,14 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--teal);
-    border: 1px solid rgba(0,194,184,0.3);
+    border: 1px solid rgba(0,200,83,0.3);
     padding: 0.6rem 1.1rem;
     border-radius: 3px;
     text-decoration: none;
     transition: background 0.2s, border-color 0.2s;
   }
 
-  .deck-download:hover { background: rgba(0,194,184,0.1); border-color: rgba(0,194,184,0.5); }
+  .deck-download:hover { background: rgba(0,200,83,0.1); border-color: rgba(0,200,83,0.5); }
 
   .deck-thumbs {
     display: flex;
@@ -1051,11 +1113,11 @@
     overflow-x: auto;
     padding-bottom: 0.5rem;
     scrollbar-width: thin;
-    scrollbar-color: rgba(0,194,184,0.3) transparent;
+    scrollbar-color: rgba(0,200,83,0.3) transparent;
   }
 
   .deck-thumbs::-webkit-scrollbar { height: 6px; }
-  .deck-thumbs::-webkit-scrollbar-thumb { background: rgba(0,194,184,0.25); border-radius: 3px; }
+  .deck-thumbs::-webkit-scrollbar-thumb { background: rgba(0,200,83,0.25); border-radius: 3px; }
 
   .deck-thumb {
     flex-shrink: 0;
@@ -1063,7 +1125,7 @@
     aspect-ratio: 16 / 9;
     border-radius: 5px;
     overflow: hidden;
-    border: 2px solid rgba(139,160,180,0.15);
+    border: 2px solid rgba(147,172,158,0.15);
     background: var(--navy);
     cursor: pointer;
     padding: 0;
@@ -1075,57 +1137,155 @@
 
   .deck-thumb:hover { opacity: 0.85; }
 
-  .deck-thumb.active {
-    opacity: 1;
-    border-color: var(--teal);
+  .deck-thumb.active { opacity: 1; border-color: var(--teal); }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    padding: 7rem 0;
+    background: linear-gradient(135deg, rgba(0,200,83,0.08) 0%, transparent 60%);
+    border-top: 1px solid rgba(0,200,83,0.12);
+    text-align: center;
   }
 
-  /* --- COMPETITION MATRIX --- */
-  .comp { padding: 8rem 0; background: var(--navy); border-top: 1px solid rgba(139,160,180,0.08); }
-  .comp-table-wrap { overflow-x: auto; margin-top: 3rem; border-radius: 10px; border: 1px solid rgba(0,194,184,0.15); }
-  .comp-table { width: 100%; border-collapse: collapse; min-width: 640px; }
-  .comp-table th { padding: 14px 18px; text-align: center; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--slate); border-bottom: 1px solid rgba(139,160,180,0.15); white-space: nowrap; background: rgba(255,255,255,0.02); }
-  .comp-table th.col-novora { color: var(--teal); background: rgba(0,194,184,0.08); }
-  .comp-table th.col-label { text-align: left; min-width: 200px; }
-  .comp-table td { padding: 13px 18px; text-align: center; border-bottom: 1px solid rgba(139,160,180,0.07); font-size: 1.05rem; }
-  .comp-table td.col-label { text-align: left; font-size: 0.78rem; font-weight: 500; color: var(--white); letter-spacing: 0.04em; text-transform: uppercase; }
-  .comp-table td.col-novora { background: rgba(0,194,184,0.05); }
-  .comp-table tr:last-child td { border-bottom: none; }
-  .comp-table tr:hover td { background: rgba(255,255,255,0.02); }
-  .comp-table tr:hover td.col-novora { background: rgba(0,194,184,0.09); }
-  .ic-yes { color: #00C2B8; } .ic-no { color: #d95555; } .ic-partial { color: #F0A500; }
-  .comp-source { margin-top: 14px; font-size: 0.72rem; color: var(--slate); opacity: 0.5; font-family: var(--mono); }
-  .mcard-source { display: block; font-size: 0.68rem; opacity: 0.6; margin-top: 4px; text-transform: none; letter-spacing: 0; }
+  .ask-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin: 3rem 0 4rem;
+    text-align: left;
+  }
+
+  .ask-card {
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(147,172,158,0.12);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .ask-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+
+  .ask-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.6; }
+
+  .cta-section .section-tag,
+  .cta-section .section-h2,
+  .cta-section .section-lead { text-align: center; margin-left: auto; margin-right: auto; }
+
+  .cta-section .section-h2 { max-width: 600px; margin-top: 0.5rem; margin-bottom: 1.5rem; }
+
+  .section-h2-nowrap { white-space: nowrap; }
+
+  .cta-section .section-lead { max-width: 480px; margin-bottom: 3rem; }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-info {
+    margin-top: 3rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--slate);
+    letter-spacing: 0.05em;
+  }
+
+  .contact-info a { color: var(--teal); text-decoration: none; }
+  .contact-info a:hover { text-decoration: underline; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 1.75rem 3rem;
+    padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(147,172,158,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--navy);
+  }
+
+  .footer-logo .logo-chip img { height: 20px; }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(147,172,158,0.5);
+  }
+
+  .footer-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: rgba(0,200,83,0.6);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── STATUS BAR ─── */
+  .status-bar {
+    background: rgba(0,200,83,0.06);
+    border-bottom: 1px solid rgba(0,200,83,0.15);
+    padding: 0.6rem 3rem;
+    padding-left: max(3rem, env(safe-area-inset-left));
+    padding-right: max(3rem, env(safe-area-inset-right));
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .status-bar span { color: rgba(147,172,158,0.7); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
 
   /* ─── RESPONSIVE: TABLET & MOBILE ─── */
   @media (max-width: 768px) {
     nav {
-      padding: 0.875rem 1rem;
+      padding: 0.75rem 1rem;
       padding-left: max(1rem, env(safe-area-inset-left));
       padding-right: max(1rem, env(safe-area-inset-right));
     }
     .nav-links { display: none; }
     .nav-cta { padding: 0.6rem 1rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-    .nav-logo { font-size: 0.95rem; }
+    .logo-chip { padding: 5px 8px; }
+    .logo-chip img { height: 22px; }
 
     .status-bar {
       padding: 0.5rem 1rem;
       font-size: 0.6rem;
-      flex-wrap: wrap;
       gap: 0.5rem;
       justify-content: center;
       line-height: 1.5;
     }
     .status-bar span { display: inline; }
 
-    .hero { padding: 6rem 1rem 8rem; min-height: auto; }
-    .hero-content { max-width: 100%; }
+    .hero { padding: 6.5rem 1rem 8rem; min-height: auto; }
+    .hero-content { gap: 2rem; }
+    .hero-text { max-width: 100%; }
     .hero-h1 .hero-line { white-space: normal; }
     .hero-h1 { font-size: clamp(2rem, 8vw, 3rem); margin-bottom: 1rem; }
     .hero-tag { font-size: 0.65rem; padding: 0.3rem 0.6rem; margin-bottom: 1.25rem; }
     .hero-sub { font-size: 1rem; margin-bottom: 1.75rem; }
     .hero-actions { flex-direction: column; align-items: stretch; gap: 0.75rem; }
     .btn-primary, .btn-ghost { min-height: 48px; justify-content: center; text-align: center; padding: 0.85rem 1.25rem; }
+    .hero-visual { order: -1; max-width: 220px; min-height: 220px; margin: 0 auto; }
+    .turbine-photo { max-width: 180px; }
+    .hero-visual-glow { width: 180px; height: 180px; }
 
     .hero-stats {
       position: relative;
@@ -1143,7 +1303,35 @@
     .stat-label { font-size: 0.65rem; }
 
     .container { padding: 0 1rem; }
-    .how, .market, .why, .team, .cta-section, .comp, .deck { padding: 4rem 0; }
+    .problem, .solution, .how, .market, .install, .why-novora, .team, .cta-section, .deck { padding: 4rem 0; }
+    .traction { padding: 3rem 0; }
+
+    .problem-grid, .diff-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 2rem; }
+    .mcard { padding: 1rem; }
+    .mcard-val { font-size: 1.4rem; }
+    .mcard-label { font-size: 0.7rem; }
+    .diff-card { padding: 1.1rem; }
+
+    .solution-grid { grid-template-columns: 1fr; gap: 2.5rem; margin-top: 2.5rem; }
+    .hardware-card { padding: 1.25rem; }
+
+    .how-grid, .market-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .how-grid { margin-top: 2.5rem; }
+    .how-visual { height: 260px; order: -1; }
+    .market-inner { margin-top: 0.5rem; }
+    .market-cards { grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 2rem; }
+
+    .install-grid { margin-top: 2.5rem; gap: 1.75rem; }
+    .install-card { padding: 0.875rem 0.875rem 1.1rem; border-radius: 10px; }
+    .install-caption { flex-direction: column; align-items: flex-start; }
+
+    .pill { font-size: 0.65rem; padding: 0.5rem 0.9rem; }
+
+    .team-grid { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+    .team-card { padding: 1.25rem; }
+
+    .ask-grid { grid-template-columns: 1fr; gap: 1rem; margin: 2rem 0 2.5rem; }
+
     .deck-viewer { margin-top: 2.5rem; }
     .deck-stage { gap: 0.6rem; }
     .deck-nav-btn { width: 38px; height: 38px; font-size: 1rem; }
@@ -1151,18 +1339,6 @@
     .deck-thumb { width: 76px; }
     .deck-meta { margin-top: 1.1rem; }
     .deck-download { padding: 0.55rem 0.9rem; font-size: 0.72rem; }
-    .how-grid, .market-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-    .how-grid { margin-top: 2.5rem; }
-    .how-visual { height: 260px; order: -1; }
-    .market-inner { margin-top: 0.5rem; }
-    .market-cards { grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 2rem; }
-    .mcard { padding: 1rem; }
-    .mcard.accent { grid-column: span 2; }
-    .mcard-val { font-size: 1.5rem; }
-    .mcard-label { font-size: 0.7rem; }
-
-    .why-grid, .team-grid { grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
-    .why-card, .team-card { padding: 1.25rem; }
 
     .section-h2 { font-size: clamp(1.5rem, 5vw, 2.25rem); margin-bottom: 0.75rem; }
     .section-h2-nowrap { white-space: normal; }
@@ -1176,12 +1352,6 @@
     .contact-info { margin-top: 2rem; font-size: 0.7rem; line-height: 1.6; }
     .contact-info a { word-break: break-all; }
 
-    .comp-table-wrap { margin-top: 2rem; margin-left: -1rem; margin-right: -1rem; border-radius: 0; }
-    .comp-table { min-width: 520px; font-size: 0.9rem; }
-    .comp-table th, .comp-table td { padding: 10px 8px; font-size: 0.85rem; }
-    .comp-table th.col-label { min-width: 140px; }
-    .comp-source { margin-top: 10px; font-size: 0.65rem; padding: 0 1rem; }
-
     .rev-item { flex-wrap: wrap; gap: 0.25rem; font-size: 0.85rem; }
 
     footer {
@@ -1191,7 +1361,7 @@
       gap: 0.5rem;
       text-align: center;
     }
-    .footer-logo, .footer-copy, .footer-tag { font-size: 0.75rem; }
+    .footer-copy, .footer-tag { font-size: 0.75rem; }
   }
 
   /* ─── SMALL PHONES ─── */
@@ -1201,46 +1371,45 @@
     .hero-h1 { font-size: clamp(1.75rem, 9vw, 2.5rem); }
     .hero-stats { grid-template-columns: 1fr; gap: 1rem; }
     .container { padding: 0 0.75rem; }
-    .how, .market, .why, .team, .cta-section, .comp, .deck { padding: 3rem 0; }
-    .deck-thumb { width: 62px; }
-    .deck-nav-btn { width: 34px; height: 34px; font-size: 0.9rem; }
+    .problem, .solution, .how, .market, .install, .why-novora, .team, .cta-section, .deck { padding: 3rem 0; }
+    .traction { padding: 2.5rem 0; }
     .how-visual { height: 220px; }
+    .problem-grid, .diff-grid { grid-template-columns: 1fr; }
     .market-cards { grid-template-columns: 1fr; }
     .mcard.accent { grid-column: span 1; }
     .section-h2 { font-size: clamp(1.35rem, 6vw, 2rem); }
+    .deck-thumb { width: 62px; }
+    .deck-nav-btn { width: 34px; height: 34px; font-size: 0.9rem; }
   }
 
   /* ─── iPhone 17 Pro (~402px portrait) ─── */
   @media (max-width: 430px) {
-    /* Tuned for 6.3" Pro viewport: comfortable tap targets, no horizontal scroll */
     nav { padding: 0.75rem 0.875rem; padding-left: max(0.875rem, env(safe-area-inset-left)); padding-right: max(0.875rem, env(safe-area-inset-right)); }
     .nav-cta { min-height: 44px; padding: 0.65rem 1rem; font-size: 0.72rem; }
-    .nav-logo { font-size: 0.9rem; letter-spacing: 0.12em; }
+    .logo-chip img { height: 20px; }
 
     .status-bar { font-size: 0.52rem; padding: 0.4rem 0.75rem; padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: max(0.75rem, env(safe-area-inset-right)); }
 
     .hero {
       padding: 5.25rem 0.875rem 5.5rem;
       min-height: 100vh;
-      min-height: 100dvh; /* stable height with iOS dynamic UI */
+      min-height: 100dvh;
     }
     .hero-h1 { font-size: clamp(1.65rem, 8.5vw, 2.35rem); line-height: 1.08; margin-bottom: 0.875rem; }
     .hero-tag { font-size: 0.6rem; letter-spacing: 0.12em; margin-bottom: 1rem; }
     .hero-sub { font-size: 0.9375rem; margin-bottom: 1.5rem; line-height: 1.65; }
     .hero-actions { gap: 0.65rem; }
     .btn-primary, .btn-ghost { min-height: 48px; padding: 0.8rem 1rem; font-size: 0.85rem; }
+    .hero-visual { max-width: 170px; min-height: 170px; }
+    .turbine-photo { max-width: 140px; }
 
     .hero-stats { margin-top: 2rem; padding-top: 1.25rem; gap: 0.875rem; grid-template-columns: 1fr; }
     .stat-num { font-size: 1.25rem; }
     .stat-label { font-size: 0.6rem; }
 
     .container { padding: 0 0.875rem; }
-    .how, .market, .why, .team, .cta-section, .comp, .deck { padding: 2.75rem 0; }
-    .deck-viewer { margin-top: 2rem; }
-    .deck-frame { border-radius: 6px; }
-    .deck-nav-btn { width: 32px; height: 32px; font-size: 0.85rem; }
-    .deck-thumb { width: 56px; }
-    .deck-thumbs { gap: 0.4rem; margin-top: 1.25rem; }
+    .problem, .solution, .how, .market, .install, .why-novora, .team, .cta-section, .deck { padding: 2.75rem 0; }
+    .traction { padding: 2.25rem 0; }
     .how-visual { height: 200px; }
     .how-steps { gap: 2rem; }
     .step { gap: 1rem; }
@@ -1253,10 +1422,9 @@
     .mcard-val { font-size: 1.35rem; }
     .mcard-label { font-size: 0.65rem; }
 
-    .why-card, .team-card { padding: 1rem; }
-    .why-card h3, .team-card h3 { font-size: 0.9375rem; }
-    .why-card p, .team-card p { font-size: 0.8125rem; }
-    .why-icon { font-size: 1.35rem; margin-bottom: 0.75rem; }
+    .team-card { padding: 1rem; }
+    .team-card h3 { font-size: 0.9375rem; }
+    .team-card p { font-size: 0.8125rem; }
     .team-avatar { width: 44px; height: 44px; font-size: 0.9rem; margin-bottom: 0.75rem; }
 
     .section-h2 { font-size: clamp(1.3rem, 5.5vw, 1.9rem); margin-bottom: 0.6rem; }
@@ -1266,21 +1434,15 @@
     .cta-section .section-lead { margin-bottom: 1.75rem; }
     .contact-info { margin-top: 1.5rem; font-size: 0.65rem; }
 
-    .comp-table-wrap { margin-top: 1.5rem; -webkit-overflow-scrolling: touch; }
-    .comp-table { min-width: 480px; }
-    .comp-table th, .comp-table td { padding: 8px 6px; font-size: 0.8rem; }
-    .comp-table th.col-label { min-width: 120px; font-size: 0.65rem; }
-    .comp-source { font-size: 0.6rem; margin-top: 8px; }
-
     .rev-item { font-size: 0.8125rem; padding: 0.6rem 0; }
 
     footer { padding: 1.25rem 0.875rem; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
-    .footer-logo, .footer-copy, .footer-tag { font-size: 0.7rem; }
+    .footer-copy, .footer-tag { font-size: 0.7rem; }
   }
 
   /* iOS Safari: tap highlight and touch targets */
   @media (max-width: 430px) {
-    a, button { -webkit-tap-highlight-color: rgba(0, 194, 184, 0.2); }
+    a, button { -webkit-tap-highlight-color: rgba(0, 200, 83, 0.2); }
     .btn-primary, .btn-ghost, .nav-cta { cursor: pointer; touch-action: manipulation; }
   }
 </style>
@@ -1290,24 +1452,24 @@
 <!-- STATUS BAR -->
 <div class="status-bar">
   <span>📍 Cleveland, Ohio</span>
-  Patent-Pending Technology
+  Patent Pending · DOT SBIR Phase I in Progress
   <span>|</span>
-  Seeking: DOT SBIR, Strategic Partners, Seed Investment
+  JumpStart Ohio VC Fest 2026 · Demo Zone
   <span>|</span>
-  <span>Co-Founder: Tom</span>
+  <span>Founder: Tom Kennedy</span>
 </div>
 
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">
-    <div class="dot"></div>
-    NOVORA
+    <span class="logo-chip"><img src="assets/logo.png" alt="Novora Energy"></span>
   </a>
   <ul class="nav-links">
-    <li><a href="#technology">Technology</a></li>
+    <li><a href="#solution">Solution</a></li>
     <li><a href="#market">Market</a></li>
-    <li><a href="#deck">Pitch Deck</a></li>
-    <li><a href="#competition">Why Novora</a></li>
+    <li><a href="#install">Install</a></li>
+    <li><a href="#deck">Deck</a></li>
+    <li><a href="#team">Team</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="#contact" class="nav-cta">Get in Touch</a>
@@ -1322,32 +1484,39 @@
   <div class="particles" id="particles"></div>
 
   <div class="hero-content">
-    <div class="hero-tag">Clean Energy Infrastructure · Cleveland, OH</div>
-    <h1 class="hero-h1">
-      <span class="hero-line">Capturing Highway Waste</span><br>
-      <em><span class="hero-line">Delivering Clean Power</span></em>
-    </h1>
-    <p class="hero-sub">
-      Novora captures the aerodynamic wake energy of highway vehicle traffic and converts it into grid-connected electricity, turning existing infrastructure into distributed clean energy.
-    </p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-primary">Request a Briefing</a>
-      <a href="#technology" class="btn-ghost">See how it works <span>→</span></a>
+    <div class="hero-text">
+      <div class="hero-tag">Clean Energy Infrastructure · Cleveland, OH · Founded 2025</div>
+      <h1 class="hero-h1">
+        <span class="hero-line">Turning Highway Traffic</span><br>
+        <em><span class="hero-line">Into Clean Electricity</span></em>
+      </h1>
+      <p class="hero-sub">
+        Novora's patent-pending vertical-axis turbines capture vehicle-wake energy from existing road infrastructure. No land to acquire, no grid queue, no waiting.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:tom@novora-energy.com" class="btn-primary">Request a Briefing</a>
+        <a href="#how" class="btn-ghost">See how it works <span>→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-visual-glow"></div>
+      <img src="assets/turbine.png" alt="Novora helical vertical-axis wind turbine" class="turbine-photo">
     </div>
   </div>
 
   <div class="hero-stats">
     <div class="stat-item">
-      <div class="stat-num">164<em>K+</em></div>
-      <div class="stat-label">U.S. Highway Miles</div>
+      <div class="stat-num">4.2<em>M mi</em></div>
+      <div class="stat-label">U.S. Public Roadways</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num">3.21<em>T</em></div>
-      <div class="stat-label">Annual U.S. vehicle-miles traveled</div>
+      <div class="stat-num">3.29<em>T</em></div>
+      <div class="stat-label">Annual U.S. highway vehicle-miles</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num">$382<em>B</em></div>
-      <div class="stat-label">Global distributed energy market</div>
+      <div class="stat-num">$312<em>B</em></div>
+      <div class="stat-label">Global DER market, 2025 → $1T by 2035</div>
     </div>
     <div class="stat-item">
       <div class="stat-num"><em>0</em></div>
@@ -1356,12 +1525,87 @@
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="how" id="technology">
+<!-- THE PROBLEM -->
+<section class="problem" id="problem">
   <div class="container">
-    <div class="section-tag">Technology</div>
+    <div class="section-tag">The Problem</div>
+    <h2 class="section-h2 fade-in">The grid can't keep up with demand.</h2>
+    <p class="section-lead fade-in">New generation is stuck behind a multi-year interconnection queue, right as AI data centers push power demand into overdrive.</p>
+
+    <div class="problem-grid">
+      <div class="mcard">
+        <div class="mcard-val">3–5<em> yr</em></div>
+        <div class="mcard-label">Grid queue — new generation waits years for transmission interconnection</div>
+      </div>
+      <div class="mcard">
+        <div class="mcard-val">140<em>+ GW</em></div>
+        <div class="mcard-label">Backlog — generation projects queued nationally; AEP Ohio paused new service agreements</div>
+      </div>
+      <div class="mcard">
+        <div class="mcard-val">15–20<em>%</em></div>
+        <div class="mcard-label">YoY AI data center power demand growth, with no near-term supply answer</div>
+      </div>
+      <div class="mcard accent">
+        <div class="mcard-val">4.2<em>M mi</em></div>
+        <div class="mcard-label">U.S. public roadway miles producing untapped vehicle-wake energy daily</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SOLUTION -->
+<section class="solution" id="solution">
+  <div class="container">
+    <div class="section-tag">The Solution</div>
+    <h2 class="section-h2 fade-in">Turn the shoulder into a power line.</h2>
+    <p class="section-lead fade-in">Patent-pending VAWTs mount directly on existing highway infrastructure, bypassing the land, permitting, and interconnection bottlenecks that stall every other generation source.</p>
+
+    <div class="solution-grid">
+      <div class="check-list">
+        <div class="check-item">
+          <div class="check-icon">&#10003;</div>
+          <p><strong>Zero land acquisition.</strong> Patent-pending VAWTs mount on existing Jersey barriers and median posts along federal highway ROW, with no new permits beyond a state DOT agreement.</p>
+        </div>
+        <div class="check-item">
+          <div class="check-icon">&#10003;</div>
+          <p><strong>No transmission queue.</strong> Grid and behind-the-meter interconnection bypasses the 3–5 year transmission queue entirely, putting power to work in months rather than years.</p>
+        </div>
+        <div class="check-item">
+          <div class="check-icon">&#10003;</div>
+          <p><strong>Built for the wake.</strong> Captures vehicle-wake energy from traffic traveling 35 to 70+ mph, the chaotic turbulence VAWTs are built to harvest.</p>
+        </div>
+        <div class="check-item">
+          <div class="check-icon">&#10003;</div>
+          <p><strong>Modular and scalable.</strong> String as few or as many units together as space allows, and scale corridor by corridor as data accumulates.</p>
+        </div>
+        <div class="check-item">
+          <div class="check-icon">&#10003;</div>
+          <p><strong>Solar add-on.</strong> An optional solar module on each rotor top plate adds supplemental generation to every unit.</p>
+        </div>
+      </div>
+
+      <div class="hardware-card">
+        <h3>Hardware Stack (Per Unit)</h3>
+        <ul>
+          <li>Helical 3-blade VAWT</li>
+          <li>Permanent-magnet generator</li>
+          <li>Two-board PCB (Power + Control)</li>
+          <li>ESP32 real-time telemetry</li>
+          <li>Foam-core fiberglass blades</li>
+          <li>Jersey barrier clamp or post mount</li>
+          <li>Optional solar add-on on top plate</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-tag">How It Works</div>
     <h2 class="section-h2">Built for the road,<br>not the wind farm.</h2>
-    <p class="section-lead">Every semi-truck at highway speed displaces enough air to power a home. We built a turbine designed to capture exactly that.</p>
+    <p class="section-lead">Every vehicle at highway speed displaces enough air to power a home. We built a turbine designed to capture exactly that.</p>
 
     <div class="how-grid">
       <!-- visual -->
@@ -1369,12 +1613,7 @@
         <div class="turbine-wrap">
           <div class="turbine-center">
             <div class="turbine-glow"></div>
-            <div class="turbine-blades">
-              <div class="blade"></div>
-              <div class="blade"></div>
-              <div class="blade"></div>
-            </div>
-            <div class="turbine-pole"></div>
+            <img src="assets/turbine.png" alt="Novora helical vertical-axis wind turbine" class="how-turbine-photo">
           </div>
           <div class="energy-lines">
             <div class="eline"></div>
@@ -1394,29 +1633,29 @@
         <div class="step">
           <div class="step-num">01</div>
           <div class="step-body">
-            <h3>Vehicle wake generation</h3>
-            <p>Every vehicle at highway speed creates a powerful turbulent wake, a persistent, multi-directional wind pattern radiating from the travel lanes. A single semi generates wake comparable to a sustained 40+ mph wind event.</p>
+            <h3>Vehicle Wake → Wind Energy</h3>
+            <p>Every passing vehicle, especially semis and commuter traffic, generates a strong, repeating turbulent wake. On an interstate, this is continuous and high-volume.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">02</div>
           <div class="step-body">
-            <h3>Patent-pending VAWT capture</h3>
-            <p>Our vertical-axis turbines are engineered specifically for chaotic, multi-directional wind, capturing energy from any direction simultaneously. Unlike horizontal-axis turbines, no alignment with a primary wind source is required.</p>
+            <h3>VAWT Capture → Electrical Output</h3>
+            <p>Helical-blade vertical-axis turbines (~1m tall, ~300mm dia.) mounted on median barriers spin on wake turbulence. Each unit houses a permanent-magnet generator, two-board PCB, and ESP32 telemetry, all weather-sealed in the base enclosure.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">03</div>
           <div class="step-body">
-            <h3>Grid-connected power delivery</h3>
-            <p>Energy is conditioned and fed directly into the existing grid through standard utility interconnection. No new land acquisition. No environmental permitting beyond existing ROW accommodation frameworks. No disruption to traffic.</p>
+            <h3>Grid or Behind the Meter → Revenue</h3>
+            <p>Output is conditioned and delivered at the distribution level or behind the meter, depending on the deployment site. Novora's revenue model combines an upfront installation fee with ongoing energy revenue sharing.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">04</div>
           <div class="step-body">
-            <h3>Revenue sharing with DOTs</h3>
-            <p>State DOTs earn a share of electricity revenue from power purchase agreements, transforming highway ROW from a cost center into a revenue-generating clean energy asset.</p>
+            <h3>Scale by Corridor</h3>
+            <p>Real-world pilot data validates per-mile output and unlocks corridor-scale replication. With 4.2 million miles of U.S. public roadway, each corridor becomes a linear power plant.</p>
           </div>
         </div>
       </div>
@@ -1433,51 +1672,59 @@
         <h2 class="section-h2 fade-in">An untapped resource hiding in plain sight.</h2>
 
         <div class="market-cards">
-          <div class="mcard">
-            <div class="mcard-val">$382<em>B</em></div>
-            <div class="mcard-label">Global distributed energy market &mdash; Precedence Research, 2025</div>
-          </div>
-          <div class="mcard">
-            <div class="mcard-val">3.21<em>T</em></div>
-            <div class="mcard-label">Annual U.S. vehicle-miles traveled</div>
-          </div>
-          <div class="mcard">
-            <div class="mcard-val">50<em>+</em></div>
-            <div class="mcard-label">State DOT agencies as primary customers</div>
-          </div>
-          <div class="mcard">
-            <div class="mcard-val">24<em></em></div>
-            <div class="mcard-label">Data centers in Greater Cleveland alone, all needing clean power</div>
-          </div>
           <div class="mcard accent">
-            <div class="mcard-val">164,000<em>+</em></div>
-            <div class="mcard-label">U.S. highway miles, every one a potential energy corridor</div>
+            <div class="mcard-val">$23<em>T</em></div>
+            <div class="mcard-label">Global clean energy economy</div>
+          </div>
+          <div class="mcard">
+            <div class="mcard-val">$312<em>B</em></div>
+            <div class="mcard-label">Global DER market (2025), growing to $1T by 2035</div>
+          </div>
+          <div class="mcard">
+            <div class="mcard-val">4.2<em>M mi</em></div>
+            <div class="mcard-label">U.S. public roadways</div>
+          </div>
+          <div class="mcard">
+            <div class="mcard-val">3.29<em>T</em></div>
+            <div class="mcard-label">Annual U.S. highway vehicle-miles</div>
           </div>
         </div>
       </div>
 
       <div class="market-copy fade-in">
-        <p>State DOTs are under growing pressure to find new infrastructure revenue streams. <strong>FHWA guidance already enables DOTs to lease highway ROW for renewable energy generation</strong>, our model turns that policy into a reliable income stream for transportation agencies while delivering clean energy to the grid.</p>
+        <p>Novora's primary customers are <strong>utilities, highway agencies, and data center operators</strong> — all racing to solve the same problem from different angles: new generation is stuck behind a 3–5 year transmission queue, while AI-driven power demand keeps climbing 15–20% year over year.</p>
 
-        <p>Data centers represent a second major customer class. With <strong>Trump's "bring-your-own-power" mandate</strong> pushing hyperscalers to self-generate, highway-adjacent distributed wind offers a compelling on-site or near-site clean energy source, deployable without land acquisition or permitting delays.</p>
+        <p>Grid and behind-the-meter interconnection along highway ROW sidesteps that queue entirely, delivering clean power in months instead of years, corridor by corridor.</p>
 
         <div class="revenue-model">
           <h3>Revenue Model</h3>
           <div class="rev-item">
-            <span class="rev-name">Electricity Sales (PPA)</span>
-            <span class="rev-tag">Year 2+</span>
+            <span class="rev-name">Upfront Installation Fee</span>
+            <span class="rev-tag">Per Unit</span>
           </div>
           <div class="rev-item">
-            <span class="rev-name">DOT ROW Lease Income</span>
-            <span class="rev-tag">Year 2+</span>
+            <span class="rev-name">Energy Output Revenue Share</span>
+            <span class="rev-tag">Ongoing</span>
+          </div>
+        </div>
+
+        <div class="revenue-model">
+          <h3>Unit Economics</h3>
+          <div class="rev-item">
+            <span class="rev-name">Unit Cost</span>
+            <span class="rev-tag">$158</span>
           </div>
           <div class="rev-item">
-            <span class="rev-name">Technology Licensing</span>
-            <span class="rev-tag">Year 3+</span>
+            <span class="rev-name">Unit Price</span>
+            <span class="rev-tag">$225+</span>
           </div>
           <div class="rev-item">
-            <span class="rev-name">O&M SaaS Contracts</span>
-            <span class="rev-tag">Year 3+</span>
+            <span class="rev-name">Gross Margin</span>
+            <span class="rev-tag">~30%</span>
+          </div>
+          <div class="rev-item">
+            <span class="rev-name">Model</span>
+            <span class="rev-tag">Install + Rev Share</span>
           </div>
         </div>
       </div>
@@ -1485,76 +1732,113 @@
   </div>
 </section>
 
-<!-- COMPETITION -->
-<section class="comp" id="competition">
+<!-- WHY NOVORA -->
+<section class="why-novora" id="why">
   <div class="container">
     <div class="section-tag">Why Novora</div>
     <h2 class="section-h2 fade-in">Every other energy source<br>starts from scratch.</h2>
     <p class="section-lead fade-in">Novora is the only energy technology that deploys on existing infrastructure, connects to the grid at the point of generation, and requires no new land.</p>
-    <div class="comp-table-wrap">
-      <table class="comp-table">
-        <thead>
-          <tr>
-            <th class="col-label">Attribute</th>
-            <th class="col-novora">Novora</th>
-            <th>Wind</th>
-            <th>Solar</th>
-            <th>Hydro</th>
-            <th>Nuclear</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="col-label">Easy grid connection</td><td class="col-novora"><span class="ic-yes">&#10003;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td></tr>
-          <tr><td class="col-label">Easily scalable</td><td class="col-novora"><span class="ic-yes">&#10003;</span></td><td><span class="ic-yes">&#10003;</span></td><td><span class="ic-yes">&#10003;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td></tr>
-          <tr><td class="col-label">Low community opposition</td><td class="col-novora"><span class="ic-yes">&#10003;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td></tr>
-          <tr><td class="col-label">Predictable &amp; available</td><td class="col-novora"><span class="ic-yes">&#10003;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-partial">~</span></td><td><span class="ic-yes">&#10003;</span></td><td><span class="ic-partial">~</span></td></tr>
-          <tr><td class="col-label">Short construction timeline</td><td class="col-novora"><span class="ic-yes">&#10003;</span></td><td><span class="ic-partial">~</span></td><td><span class="ic-partial">~</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td></tr>
-          <tr><td class="col-label">Utilizes existing infrastructure</td><td class="col-novora"><span class="ic-yes">&#10003;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td><td><span class="ic-no">&#10007;</span></td></tr>
-        </tbody>
-      </table>
+
+    <div class="diff-grid">
+      <div class="diff-card">
+        <div class="diff-icon">&#10003;</div>
+        <h3>Zero new land</h3>
+        <p>Mounts directly on existing Jersey barriers and median posts — no acquisition, no siting fight.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">&#10003;</div>
+        <h3>No new permits</h3>
+        <p>Deploys under a state DOT agreement, not a fresh environmental or zoning review.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">&#10003;</div>
+        <h3>No interconnection queue</h3>
+        <p>Grid and behind-the-meter interconnection bypasses the 3–5 year transmission wait entirely.</p>
+      </div>
+      <div class="diff-card">
+        <div class="diff-icon">&#10003;</div>
+        <h3>Always-on fuel source</h3>
+        <p>Runs on continuous, high-volume vehicle turbulence — no sunlight or sustained wind required.</p>
+      </div>
     </div>
-    <p class="comp-source">&#10003; Yes &nbsp;|&nbsp; &#10007; No &nbsp;|&nbsp; ~ Partial &nbsp;|&nbsp; Based on typical large-scale deployment characteristics</p>
   </div>
 </section>
 
-
-<!-- WHY NOW -->
-<section class="why">
+<!-- INSTALLATION OPTIONS -->
+<section class="install" id="install">
   <div class="container">
-    <div class="section-tag">Why Now</div>
-    <h2 class="section-h2 fade-in">The conditions have never been better.</h2>
-    <p class="section-lead fade-in">Multiple independent forces are converging to make highway wind energy commercially inevitable.</p>
+    <div class="section-tag">Deployment</div>
+    <h2 class="section-h2 fade-in">Mounts that fit the corridor.</h2>
+    <p class="section-lead fade-in">From permanent footings to same-day trailer deployment, Novora units adapt to any highway cross-section and pilot timeline.</p>
 
-    <div class="why-grid">
-      <div class="why-card">
-        <span class="why-icon">⚡</span>
-        <h3>Data center power crisis</h3>
-        <p>AI-driven demand has pushed grid capacity to its limits. Hyperscalers are now mandated to bring their own power, creating an urgent new customer class for distributed generation adjacent to highway corridors.</p>
+    <div class="install-grid">
+      <div class="install-card">
+        <a href="assets/install-options.webp" target="_blank" rel="noopener">
+          <img src="assets/install-options.webp" alt="Five Novora turbine mounting options: poured concrete footing, helical pier, ballasted surface base, trailer/skid mount, and temporary Jersey barrier mount" loading="lazy">
+        </a>
+        <div class="install-caption">
+          <p>Five mounting options spanning permanent to fully mobile deployments — poured-in-place footing, helical pier, ballasted surface base, trailer/skid mount, and temporary Jersey barrier mount.</p>
+          <span class="view-full">View full size ↗</span>
+        </div>
       </div>
-      <div class="why-card">
-        <span class="why-icon">🛣️</span>
-        <h3>FHWA ROW policy shift</h3>
-        <p>Federal Highway Administration guidance now explicitly supports renewable energy generation within highway rights-of-way, enabling State DOTs to enter lease and PPA arrangements without new legislation.</p>
+
+      <div class="install-card">
+        <a href="assets/install-elevations.webp" target="_blank" rel="noopener">
+          <img src="assets/install-elevations.webp" alt="Barrier mount and shoulder post mount elevation and plan view drawings for Novora turbines on divided highways and two-lane roadways" loading="lazy">
+        </a>
+        <div class="install-caption">
+          <p>Barrier-mount and shoulder post-mount elevations with plan views for divided-highway and two-lane roadway deployment.</p>
+          <span class="view-full">View full size ↗</span>
+        </div>
       </div>
-      <div class="why-card">
-        <span class="why-icon">🔋</span>
-        <h3>EV corridor buildout</h3>
-        <p>$5B in NEVI funding is deploying EV charging along every major U.S. highway corridor. Each charging station needs power, and Novora's turbines sit exactly where that infrastructure is being built.</p>
+    </div>
+
+    <p class="install-note">Patent Pending · Not for Construction · Dimensions Approximate</p>
+  </div>
+</section>
+
+<!-- TRACTION -->
+<section class="traction" id="traction">
+  <div class="container">
+    <div class="section-tag">Traction</div>
+    <h2 class="section-h2 fade-in">Momentum since day one.</h2>
+    <div class="pill-row fade-in">
+      <span class="pill">Provisional Patent Filed Apr 2026</span>
+      <span class="pill">Full-Scale Prototype in Development</span>
+      <span class="pill">Two-Board PCB System Complete</span>
+      <span class="pill">DOT SBIR Phase I in Progress</span>
+      <span class="pill">NOACA Letter of Support</span>
+      <span class="pill">Pilot Program Discussions in Progress</span>
+      <span class="pill">FirstEnergy DER Engagement</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="section-tag">Team</div>
+    <h2 class="section-h2 fade-in">Lean, technical, and moving fast.</h2>
+    <p class="section-lead fade-in">A small team covering product, engineering, and the regulatory path to deployment.</p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">TK</div>
+        <h3>Tom Kennedy</h3>
+        <div class="team-role">Founder · Full-Time</div>
+        <p>Software engineer and entrepreneur. Driving all product development, prototyping, regulatory strategy, and commercial outreach.</p>
       </div>
-      <div class="why-card">
-        <span class="why-icon">📋</span>
-        <h3>Patent-pending IP</h3>
-        <p>Novora's vertical-axis turbine geometry and array configuration methodology are covered by a provisional patent filing, a first-mover IP position in a space with no direct commercial competitors.</p>
+      <div class="team-card">
+        <div class="team-avatar">ME</div>
+        <h3>ME Collaborator</h3>
+        <div class="team-role">Mechanical Engineering</div>
+        <p>Supporting turbine design, structural analysis, and prototype build.</p>
       </div>
-      <div class="why-card">
-        <span class="why-icon">🇨🇦</span>
-        <h3>Canadian expansion ready</h3>
-        <p>Ontario's clean energy mandate and MTO's highway innovation programs make Toronto-area corridors a natural second market. NRCan's Energy Innovation Program offers C$500K–$4M for demonstration projects.</p>
-      </div>
-      <div class="why-card">
-        <span class="why-icon">🏛️</span>
-        <h3>Non-dilutive funding pipeline</h3>
-        <p>DOT SBIR ($200K), NSF SBIR ($305K), and DOE SBIR ($200K) create a $700K+ non-dilutive runway, enabling meaningful de-risking before any equity raise.</p>
+      <div class="team-card">
+        <div class="team-avatar">A</div>
+        <h3>Advisors</h3>
+        <div class="team-role">Legal · Financial</div>
+        <p>IP counsel engaged. Financial advisor supporting business model and fundraising strategy.</p>
       </div>
     </div>
   </div>
@@ -1589,28 +1873,45 @@
 <!-- CTA -->
 <section class="cta-section" id="contact">
   <div class="container">
-    <div class="section-tag">Get Involved</div>
+    <div class="section-tag">We're Looking For</div>
     <h2 class="section-h2"><span class="section-h2-nowrap">Ready to put highways to work?</span></h2>
-    <p class="section-lead">We're actively building partnerships with State DOTs, utilities, data center operators, IPPs, and investors. Whether you're looking to pilot, partner, or invest — let's talk.</p>
+    <p class="section-lead">We're actively building partnerships with municipal and highway agencies, seed-stage investors, and SBIR/accelerator programs.</p>
+
+    <div class="ask-grid">
+      <div class="ask-card">
+        <h3>Pilot MOU</h3>
+        <p>Municipal or highway agency partner to host a controlled 4–6 unit roadside pilot for real-world performance data.</p>
+      </div>
+      <div class="ask-card">
+        <h3>Investor Introductions</h3>
+        <p>Seed-stage climate/infrastructure investors aligned with DER and utility-scale clean energy.</p>
+      </div>
+      <div class="ask-card">
+        <h3>SBIR / Program Support</h3>
+        <p>Connections to DOT, DOE, or accelerator programs supporting early-stage energy hardware.</p>
+      </div>
+    </div>
 
     <div class="cta-buttons">
       <a href="mailto:tom@novora-energy.com" class="btn-primary">Request a Briefing →</a>
       <a href="mailto:tom@novora-energy.com" class="btn-ghost">tom@novora-energy.com <span>↗</span></a>
     </div>
 
-    <div class="contact-info">      Novora, Inc. · Cleveland, Ohio · <a href="mailto:tom@novora-energy.com">tom@novora-energy.com</a> · Patent Pending
+    <div class="contact-info">
+      Novora, Inc. · Cleveland, Ohio · <a href="mailto:tom@novora-energy.com">tom@novora-energy.com</a> · (330) 541-1028 · Patent Pending
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">NOVORA</div>
+  <div class="footer-logo"><span class="logo-chip"><img src="assets/logo.png" alt="Novora Energy"></span></div>
   <div class="footer-copy">© 2026 Novora, Inc. All rights reserved.</div>
-  <div class="footer-tag">HIGHWAY WIND ENERGY</div>
+  <div class="footer-tag">ENERGY IN MOTION</div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+<script>
   // ── speed particles ──────────────────────────────────────────────
   const container = document.getElementById('particles');
   for (let i = 0; i < 18; i++) {
@@ -1642,7 +1943,7 @@
     });
   }, { threshold: 0.15 });
 
-  document.querySelectorAll('.step, .mcard, .why-card, .team-card, .fade-in').forEach((el, i) => {
+  document.querySelectorAll('.step, .mcard, .team-card, .fade-in').forEach((el, i) => {
     el.dataset.delay = (i % 4) * 100;
     observer.observe(el);
   });
